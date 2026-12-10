@@ -1,0 +1,10 @@
+torch>=2.2
+numpy>=1.26
+scipy>=1.11
+Pillow>=10.0
+tifffile>=2024.1
+PyYAML>=6.0
+matplotlib>=3.8
+PyMuPDF>=1.23
+flip-evaluator>=1.7
+pytest>=8.0

@@ -1,0 +1,112 @@
+# PIC-Gamut
+
+Code for the paper **"PIC-Gamut: A Physics-Informed, Boundary-Aware Learned Gamut Mapping"** (submitted to *Scientific Reports*).
+
+PIC-Gamut converts sRGB images to Adobe RGB (1998). A compact U-Net predicts five bounded per-pixel fields (an EOTF exponent *e*, a chroma curvature *κ*, and an OKLab lightness offset *ℓ*, log-chroma gain *g* and hue rotation *φ*). An explicit, differentiable colour pipeline (sRGB → XYZ → OKLab → per-pixel Adobe RGB gamut boundary by bisection → soft chroma compression → Adobe RGB) uses these fields, so every output colour lies inside the target gamut.
+
+This repository contains everything used to produce the results in the paper: the model, training, the baselines (EOTF strategies of Liu et al., colorimetric conversion, classical OKLab gamut expansion, parameter-matched Direct U-Net), the single evaluation script that scores every method, and the figure scripts. The trained checkpoints are included.
+
+## Names used in the code
+
+| Paper | Code |
+|---|---|
+| PIC-Gamut (five fields) | architecture `pic_v2`, checkpoint `outputs/pic_v2/best.pt`, outputs `outputs/comparison/pic_v2/` |
+| PIC-Gamut, *e* and *κ* only (two-field version) | architecture `pic`, checkpoint `outputs/best.pt`, outputs `outputs/comparison/generated/` |
+| Direct U-Net | architecture `direct_unet`, checkpoint `outputs/direct_unet/best.pt` |
+
+## Installation
+
+Python 3.10 or newer.
+
+```bash
+pip install -r requirements.txt
+```
+
+A GPU is optional; all results in the paper were produced on a CPU.
+
+## Data
+
+The experiments use the 100 image pairs of the colour gamut mapping dataset of Le et al. (Canon EOS-1Ds Mark III, rendered from the NUS raw images): an 8-bit sRGB JPEG and a 16-bit Adobe RGB (1998) TIFF per image, both 5616×3744.
+Download the sRGB and Adobe RGB archives from <https://github.com/hminle/Improving-Color-Space-Conversion-for-Camera-Captured-Images-via-Wide-Gamut-Metadata> (research use only, see that page), extract them, and arrange the split used in the paper (80 train / 10 validation / 10 test, listed in `splits/`):
+
+```bash
+python prepare_dataset.py --srgb <folder with the sRGB JPEGs> --adobe <folder with the Adobe RGB TIFFs>
+python validate_dataset.py          # checks pairing, sizes, ICC profiles and bit depth
+```
+
+## Quick check without the images
+
+```bash
+pytest tests                                                     # colour-pipeline unit tests
+python evaluate_fair_comparison.py --stats-only                   # paired statistics from the included per-image results
+```
+
+The second command recomputes the paired Wilcoxon tests and Hodges–Lehmann confidence intervals of the paper from `outputs/comparison/fair_comparison/per_image.csv` and writes `table.md` and `summary.json` next to it.
+
+## Reproducing the paper
+
+Run from the repository root. Full-resolution steps take minutes to hours on a CPU.
+
+**1. Train** (or use the included checkpoints and skip this step)
+
+```bash
+python train.py                                                                   # two-field version -> outputs/best.pt
+python train.py --architecture pic_v2 --init-from outputs/best.pt --output-dir outputs/pic_v2 --epochs 40   # PIC-Gamut
+python train.py --architecture direct_unet --output-dir outputs/direct_unet       # Direct U-Net (from scratch)
+```
+
+All runs use `config.yaml` (256×256 crops, batch size 2, Adam 2×10⁻⁴, early stopping with patience 6).
+
+**2. Generate full-resolution test outputs of every method** (8-bit Adobe RGB PNGs, tiled inference)
+
+```bash
+python export_comparison.py           # inputs, targets and two-field outputs -> outputs/comparison/{input,target,generated}
+python evaluate_oog_before_clipping.py
+python generate_pic_v2.py             # PIC-Gamut -> outputs/comparison/pic_v2
+python generate_direct_unet.py        # Direct U-Net -> outputs/comparison/direct_unet
+python generate_eotf_baselines.py     # EOTF strategies 1 and 2 (BT.2020 and Adobe RGB primaries) and colorimetric
+python classical_gma.py tune          # classical OKLab expansion: grid search on train+val
+python classical_gma.py generate
+```
+
+**3. Score every method with the same code** (Table 1, Table 2, paired statistics)
+
+```bash
+python evaluate_fair_comparison.py    # CIEDE2000, hue error, PSNR, SSIM, LDR-FLIP, OOG at full resolution
+```
+
+**4. Further analyses**
+
+```bash
+python measure_oog_tolerance.py       # out-of-gamut rate of the learned models, strict and with a 1e-3 threshold
+python evaluate.py --checkpoint outputs/pic_v2/best.pt --output outputs/pic_v2/test_evaluation   # 256x256 crop ablation
+python evaluate.py --checkpoint outputs/best.pt --output outputs/comparison/evaluation_256        # trajectory ablation (Table 3)
+python field_ablation_v2.py           # inference-time field ablation (Table 4)
+python reproduce_liu_experiment.py    # numerical EOTF experiment of Liu et al. (Methods)
+```
+
+**5. Figures**
+
+```bash
+python build_architecture_figure.py   # Figure 1
+python build_comparison_figures.py    # Figure 2 (qualitative) and Figure 3 (FLIP maps)
+python build_paper_figures.py         # Figure 4 (gamut plots)
+python build_training_figure.py       # training curves (not shown in the paper)
+python generate_flip_pdfs.py          # full-resolution FLIP maps of all test images (optional)
+```
+
+## Included results
+
+* `outputs/comparison/fair_comparison/per_image.csv` – per-image metrics of all methods (the source of Tables 1 and 2).
+* `results/oog_tolerance_*.csv` – out-of-gamut measurements of the learned models.
+* `results/field_ablation.json` – Table 4 and the field statistics.
+* `results/flip_means.csv` – mean FLIP per image for the FLIP maps.
+* `results/training_*.jsonl` – training logs of the three learned models.
+
+## Citation
+
+See `CITATION.cff`. Please also cite the dataset of Le et al. and the FLIP metric (Andersson et al.) when you use them.
+
+## License
+
+MIT, see `LICENSE`. The image data are not included and are subject to the terms of their original distribution.

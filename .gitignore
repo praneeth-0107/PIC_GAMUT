@@ -1,0 +1,35 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# image data (download separately, see README)
+dataset_split/
+
+# generated outputs; the trained checkpoints and the small result files are kept
+outputs/*
+!outputs/best.pt
+!outputs/pic_v2/
+outputs/pic_v2/*
+!outputs/pic_v2/best.pt
+!outputs/direct_unet/
+outputs/direct_unet/*
+!outputs/direct_unet/best.pt
+!outputs/comparison/
+outputs/comparison/*
+!outputs/comparison/fair_comparison/
+outputs/comparison/fair_comparison/*
+!outputs/comparison/fair_comparison/per_image.csv
+!outputs/comparison/oog_before_clipping.json
+!outputs/comparison/baselines/
+outputs/comparison/baselines/*
+!outputs/comparison/baselines/baseline_oog_preclip.csv
+!outputs/comparison/classical/
+outputs/comparison/classical/*
+!outputs/comparison/classical/classical_oog_preclip.csv
+!outputs/comparison/classical/classical_gma_params.json
+!outputs/comparison/pic_v2/
+outputs/comparison/pic_v2/*
+!outputs/comparison/pic_v2/pic_v2_oog_preclip.csv
+!outputs/comparison/direct_unet/
+outputs/comparison/direct_unet/*
+!outputs/comparison/direct_unet/direct_unet_oog_preclip.csv

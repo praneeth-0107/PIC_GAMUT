@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "PIC-Gamut: A Physics-Informed, Boundary-Aware Learned Gamut Mapping (code)"
+type: software
+license: MIT
+authors:
+  - family-names: Venu
+    given-names: Bojja
+    affiliation: "SRM University-AP"
+  - family-names: Potta
+    given-names: Praneeth
+    affiliation: "SRM University-AP"
+  - family-names: Lakshmisetti
+    given-names: Neelima
+    affiliation: "SRM University-AP"
+  - family-names: Maddirala
+    given-names: Olive Chaitanya
+    affiliation: "SRM University-AP"
+repository-code: "https://github.com/praneeth-0107/PIC_GAMUT"
+preferred-citation:
+  type: article
+  title: "PIC-Gamut: A Physics-Informed, Boundary-Aware Learned Gamut Mapping"
+  journal: "Scientific Reports"
+  authors:
+    - family-names: Venu
+      given-names: Bojja
+    - family-names: Potta
+      given-names: Praneeth
+    - family-names: Lakshmisetti
+      given-names: Neelima
+    - family-names: Maddirala
+      given-names: Olive Chaitanya
+  status: submitted

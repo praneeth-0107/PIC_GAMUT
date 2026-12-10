@@ -1,0 +1,83 @@
+{
+  "summary": {
+    "adobe_rgb_oog_before_clipping_rate": 0.00032920669272164997,
+    "adobe_rgb_oog_before_clipping_percent": 0.032920669272165,
+    "images": 10,
+    "evaluation_split": "test",
+    "evaluation_resolution": "native full resolution"
+  },
+  "per_image": [
+    {
+      "image": "Canon1DsMkIII_0004",
+      "width": 5616,
+      "height": 3744,
+      "pixels": 21026304,
+      "adobe_rgb_oog_before_clipping_rate": 4.75594759782794e-08
+    },
+    {
+      "image": "Canon1DsMkIII_0014",
+      "width": 5616,
+      "height": 3744,
+      "pixels": 21026304,
+      "adobe_rgb_oog_before_clipping_rate": 0.0
+    },
+    {
+      "image": "Canon1DsMkIII_0015",
+      "width": 5616,
+      "height": 3744,
+      "pixels": 21026304,
+      "adobe_rgb_oog_before_clipping_rate": 0.0
+    },
+    {
+      "image": "Canon1DsMkIII_0018",
+      "width": 5616,
+      "height": 3744,
+      "pixels": 21026304,
+      "adobe_rgb_oog_before_clipping_rate": 0.0
+    },
+    {
+      "image": "Canon1DsMkIII_0029",
+      "width": 5616,
+      "height": 3744,
+      "pixels": 21026304,
+      "adobe_rgb_oog_before_clipping_rate": 0.0
+    },
+    {
+      "image": "Canon1DsMkIII_0032",
+      "width": 5616,
+      "height": 3744,
+      "pixels": 21026304,
+      "adobe_rgb_oog_before_clipping_rate": 0.0
+    },
+    {
+      "image": "Canon1DsMkIII_0036",
+      "width": 5616,
+      "height": 3744,
+      "pixels": 21026304,
+      "adobe_rgb_oog_before_clipping_rate": 0.002489167853751187
+    },
+    {
+      "image": "Canon1DsMkIII_0082",
+      "width": 5616,
+      "height": 3744,
+      "pixels": 21026304,
+      "adobe_rgb_oog_before_clipping_rate": 0.0007972394958238975
+    },
+    {
+      "image": "Canon1DsMkIII_0087",
+      "width": 5616,
+      "height": 3744,
+      "pixels": 21026304,
+      "adobe_rgb_oog_before_clipping_rate": 5.6120181654369686e-06
+    },
+    {
+      "image": "Canon1DsMkIII_0095",
+      "width": 5616,
+      "height": 3744,
+      "pixels": 21026304,
+      "adobe_rgb_oog_before_clipping_rate": 0.0
+    }
+  ],
+  "definition": "Fraction of pixels whose model-predicted linear Adobe RGB value has any channel below 0 or above 1, measured before the output clamp.",
+  "inference": "Same 512-pixel tiles with 64-pixel context used to generate comparison images."
+}
