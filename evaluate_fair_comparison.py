@@ -17,7 +17,7 @@ Paired per-image statistics compare PIC-Gamut with each baseline: a two-sided
 exact Wilcoxon signed-rank test and the Hodges-Lehmann median difference with
 the exact 95% CI obtained by inverting that same test, so CI and p agree.
 
-Run from the codex folder after ``generate_eotf_baselines.py``:
+Run from the codex folder after ``traditional_mapping/generate_paper_baseline.py``:
 
     python evaluate_fair_comparison.py            # add --skip-flip to omit FLIP
     python evaluate_fair_comparison.py --stats-only   # statistics from existing per_image.csv
@@ -35,12 +35,12 @@ from scipy.stats import wilcoxon
 
 ROOT = Path(__file__).resolve().parent
 TARGET_DIR = ROOT / "outputs" / "comparison" / "target"
-BASELINES = ROOT / "outputs" / "comparison" / "baselines"
+BASELINES = ROOT.parent / "traditional_mapping" / "results" / "image_model" / "comparison"
 OUT_DIR = ROOT / "outputs" / "comparison" / "fair_comparison"
 
 # label -> folder of full-resolution Adobe RGB PNGs
 METHODS = {
-    "PIC-Gamut (two-field)": ROOT / "outputs" / "comparison" / "generated",
+    "PIC-Gamut (ours)": ROOT / "outputs" / "comparison" / "generated",
     "Colorimetric sRGB->Adobe RGB": BASELINES / "colorimetric",
     "EOTF Strategy 1 (BT.2020, as published)": BASELINES / "paper_strategy1",
     "EOTF Strategy 2 (BT.2020, as published)": BASELINES / "paper_strategy2",
@@ -49,14 +49,20 @@ METHODS = {
     "Classical OKLab linear expansion": ROOT / "outputs" / "comparison" / "classical" / "linear_expansion",
     "Classical OKLab cusp expansion": ROOT / "outputs" / "comparison" / "classical" / "cusp_expansion",
     "Direct U-Net (parameter-matched)": ROOT / "outputs" / "comparison" / "direct_unet",
-    "PIC-Gamut": ROOT / "outputs" / "comparison" / "pic_v2",
+    "PIC-Gamut v2": ROOT / "outputs" / "comparison" / "pic_v2",
+    "PIC-Gamut v2 (final projection)": ROOT / "outputs" / "comparison" / "pic_v2_proj",
+    "Global chroma scale (fitted)": ROOT / "outputs" / "comparison" / "global_chroma",
+    "Global five fields (fitted)": ROOT / "outputs" / "comparison" / "global_fields",
 }
 # Extra pre-clip OOG files: label -> (csv path, method key in that csv)
 EXTRA_OOG = {
     "Classical OKLab linear expansion": (ROOT / "outputs" / "comparison" / "classical" / "classical_oog_preclip.csv", "linear_expansion"),
     "Classical OKLab cusp expansion": (ROOT / "outputs" / "comparison" / "classical" / "classical_oog_preclip.csv", "cusp_expansion"),
     "Direct U-Net (parameter-matched)": (ROOT / "outputs" / "comparison" / "direct_unet" / "direct_unet_oog_preclip.csv", "direct_unet"),
-    "PIC-Gamut": (ROOT / "outputs" / "comparison" / "pic_v2" / "pic_v2_oog_preclip.csv", "pic_v2"),
+    "PIC-Gamut v2": (ROOT / "outputs" / "comparison" / "pic_v2" / "pic_v2_oog_preclip.csv", "pic_v2"),
+    "PIC-Gamut v2 (final projection)": (ROOT / "outputs" / "comparison" / "pic_v2_proj" / "pic_v2_oog_preclip.csv", "pic_v2"),
+    "Global chroma scale (fitted)": (ROOT / "outputs" / "comparison" / "global_chroma" / "global_chroma_oog_preclip.csv", "global_chroma"),
+    "Global five fields (fitted)": (ROOT / "outputs" / "comparison" / "global_fields" / "global_fields_oog_preclip.csv", "global_fields"),
 }
 OOG_KEYS = {
     "Colorimetric sRGB->Adobe RGB": "colorimetric",
@@ -65,8 +71,7 @@ OOG_KEYS = {
     "EOTF Strategy 1 (Adobe RGB primaries)": "paper_strategy1_adobe",
     "EOTF Strategy 2 (Adobe RGB primaries)": "paper_strategy2_adobe",
 }
-OURS = "PIC-Gamut"  # five-field model, tested against every other method
-TWO_FIELD = "PIC-Gamut (two-field)"
+OURS = "PIC-Gamut (ours)"
 # metric -> True when lower is better
 METRICS = {
     "delta_e00": True, "psnr": False, "ssim_windowed": False, "ssim_global": False,
@@ -113,7 +118,7 @@ def load_oog() -> dict[tuple[str, str], float]:
     lookup = {}
     pic = json.loads((ROOT / "outputs" / "comparison" / "oog_before_clipping.json").read_text())
     for row in pic["per_image"]:
-        lookup[(TWO_FIELD, row["image"])] = 100 * row["adobe_rgb_oog_before_clipping_rate"]
+        lookup[(OURS, row["image"])] = 100 * row["adobe_rgb_oog_before_clipping_rate"]
     with (BASELINES / "baseline_oog_preclip.csv").open(newline="", encoding="utf-8") as f:
         inverse = {v: k for k, v in OOG_KEYS.items()}
         for row in csv.DictReader(f):

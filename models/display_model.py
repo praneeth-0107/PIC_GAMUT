@@ -7,7 +7,7 @@ from utils.color_utils import (srgb_to_linear, linear_to_adobe, linear_srgb_to_x
 
 
 class DisplayModel(nn.Module):
-    def __init__(self, target_matrix=None, bisection_steps=12):
+    def __init__(self, target_matrix=None, bisection_steps=12, final_projection=True):
         super().__init__()
         matrix = torch.tensor(target_matrix or [[0.5767309,0.1855540,0.1881852],
             [0.2973769,0.6273491,0.0752741],[0.0270343,0.0706872,0.9911085]], dtype=torch.float32)
@@ -15,6 +15,11 @@ class DisplayModel(nn.Module):
         self.register_buffer('source_matrix', torch.tensor([[0.4124564,0.3575761,0.1804375],
             [0.2126729,0.7151522,0.0721750],[0.0193339,0.1191920,0.9503041]], dtype=torch.float32))
         self.bisection_steps = bisection_steps
+        self.final_projection = final_projection
+        # OKLab (1,0,0) decodes to a target RGB slightly above 1 (about 1.0002 in red), so the
+        # largest lightness whose neutral colour is in gamut is just below 1.
+        grey = torch.linalg.inv(matrix) @ oklab_to_xyz(torch.tensor([1.0, 0.0, 0.0]).view(1, 3, 1, 1)).flatten()
+        self.l_max = float(grey.max()) ** (-1.0 / 3.0) * (1 - 1e-6)
 
     def source_xyz(self, srgb, exponent_delta=None):
         lin = srgb_to_linear(srgb)
@@ -28,7 +33,7 @@ class DisplayModel(nn.Module):
         denom=xyz.sum(dim=1,keepdim=True).clamp_min(1e-8)
         return torch.cat((xyz[:,0:1]/denom,xyz[:,1:2]/denom),dim=1)
 
-    def _gamut_limit(self, L, a, b):
+    def _gamut_limit(self, L, a, b, tol=1e-5):
         # Find maximum in-gamut chroma on the constant-lightness, constant-hue ray.
         lo = torch.zeros_like(L); hi = torch.full_like(L, 0.5)
         for _ in range(self.bisection_steps):
@@ -36,7 +41,7 @@ class DisplayModel(nn.Module):
             lab = torch.cat((L, a * mid, b * mid), dim=1)
             xyz=oklab_to_xyz(lab)
             rgb=torch.einsum('ij,bjhw->bihw',torch.linalg.inv(self.target_matrix),xyz)
-            ok=((rgb>=-1e-5)&(rgb<=1+1e-5)).all(dim=1,keepdim=True)
+            ok=((rgb>=-tol)&(rgb<=1+tol)).all(dim=1,keepdim=True)
             lo = torch.where(ok, mid, lo); hi = torch.where(ok, hi, mid)
         return lo
 
@@ -45,10 +50,14 @@ class DisplayModel(nn.Module):
         xyz = self.source_xyz(srgb, eotf_field)
         lab = xyz_to_oklab(xyz)
         L, a, b = lab[:, :1], lab[:, 1:2], lab[:, 2:3]
-        # PIC-Gamut (five fields) fields (all neutral at zero), applied in OKLab before the boundary search:
+        # PIC-Gamut v2 fields (all neutral at zero), applied in OKLab before the boundary search:
         # a lightness offset, a chroma gain 2**chroma_gain and a hue rotation in radians.
         if lightness is not None:
-            L = (L + lightness).clamp(0, 1)
+            L = L + lightness
+        if boundary_aware and self.final_projection:
+            L = L.clamp(0, self.l_max)
+        elif lightness is not None:
+            L = L.clamp(0, 1)
         if chroma_gain is not None:
             gain = torch.exp2(chroma_gain)
             a, b = a * gain, b * gain
@@ -88,6 +97,13 @@ class DisplayModel(nn.Module):
             raise ValueError(f'Unknown trajectory {trajectory!r}')
         ca,sa=torch.cos(angle),torch.sin(angle)
         a2=scale*(a*ca-b*sa); b2=scale*(a*sa+b*ca)
+        if boundary_aware and self.final_projection:
+            # The bend changes the hue after the boundary was found at the original hue, so the
+            # boundary is searched again at the final hue and chroma is capped there (strict test).
+            c2 = torch.sqrt(a2*a2+b2*b2+1e-12)
+            max_c2 = self._gamut_limit(L, a2/(c2+1e-8), b2/(c2+1e-8), tol=0.0)
+            cap = torch.minimum(torch.ones_like(c2), max_c2/(c2+1e-8))
+            a2, b2 = a2*cap, b2*cap
         mapped_xyz = oklab_to_xyz(torch.cat((L, a2, b2), dim=1))
         linear_target = torch.einsum('ij,bjhw->bihw', torch.linalg.inv(self.target_matrix), mapped_xyz)
         encoded = linear_to_adobe(linear_target)

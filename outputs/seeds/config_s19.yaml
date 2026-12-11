@@ -1,0 +1,35 @@
+data:
+  root: dataset_split
+  input_profile: sRGB IEC61966-2.1
+  target_profile: Adobe RGB (1998)
+  crop_size: 256
+  resize: null
+  subset: null
+  batch_size: 2
+  workers: 0
+  pin_memory: true
+model:
+  width: 32
+  target_matrix: null
+  curvature_max: 0.12
+  eotf_exponent_range: [0.85, 1.15]
+  boundary_bisection_steps: 12
+loss:
+  rgb: 1.0
+  delta_e: 0.05
+  physical: 0.1
+  curve: 0.01
+  smooth: 0.02
+train:
+  seed: 19
+  epochs: 100
+  learning_rate: 0.0002
+  weight_decay: 0.00001
+  patience: 6
+  device: auto
+  amp: true
+  output_dir: outputs
+  log_interval: 20
+  checkpoint_every_steps: 1
+evaluation:
+  max_images: null

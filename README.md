@@ -85,6 +85,18 @@ python field_ablation_v2.py           # inference-time field ablation (Table 4)
 python reproduce_liu_experiment.py    # numerical EOTF experiment of Liu et al. (Methods)
 ```
 
+**Global baselines, final boundary projection and seeds** (revision)
+
+```bash
+python generate_pic.py --checkpoint outputs/pic_v2/best.pt --out outputs/comparison/pic_v2_proj --label pic_v2   # PIC-Gamut with the final boundary projection
+python fit_global_baseline.py         # one global chroma scale fitted on train+val -> outputs/global/global_chroma.json
+python fit_global_fields_nm.py        # five global constants (Nelder-Mead) -> outputs/global/global_fields.json
+python generate_pic.py --global-json outputs/global/global_fields.json --out outputs/comparison/global_fields --label global_fields
+bash outputs/seeds/run_all.sh         # PIC-Gamut from scratch (seeds 17-19) and Direct U-Net (seeds 18-19)
+bash outputs/seeds/score_seeds.sh     # full-resolution outputs and scores -> outputs/comparison/seeds
+python score_quick.py <folder>        # mean CIEDE2000 of any output folder
+```
+
 **5. Figures**
 
 ```bash
@@ -102,6 +114,9 @@ python generate_flip_pdfs.py          # full-resolution FLIP maps of all test im
 * `results/field_ablation.json` – Table 4 and the field statistics.
 * `results/flip_means.csv` – mean FLIP per image for the FLIP maps.
 * `results/training_*.jsonl` – training logs of the three learned models.
+* `outputs/global/*.json` – fitted global baselines (chroma scale; five constants).
+* `outputs/seeds/*/best.pt` – checkpoints of the seed study; `outputs/comparison/seeds/*/quick_scores.json` – their per-image scores.
+* `outputs/comparison/fair_comparison/summary*.json`, `table*.md` – paired statistics, including the comparison against PIC-Gamut with the final boundary projection.
 
 ## Citation
 

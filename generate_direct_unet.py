@@ -26,6 +26,7 @@ OUT = ROOT / "outputs" / "comparison" / "direct_unet"
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--checkpoint", default=str(ROOT / "outputs" / "direct_unet" / "best.pt"))
+    ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--tile", type=int, default=512)
     ap.add_argument("--overlap", type=int, default=64)
     a = ap.parse_args()
@@ -33,7 +34,7 @@ def main():
     if model["arch"] != "direct_unet":
         raise SystemExit(f"Expected a direct_unet checkpoint, got {model['arch']!r}")
     net, device = model["net"], model["device"]
-    OUT.mkdir(parents=True, exist_ok=True)
+    out_dir = Path(a.out); out_dir.mkdir(parents=True, exist_ok=True)
     rows = []
     for p in sorted((ROOT / "dataset_split" / "test" / "input").iterdir()):
         x, _ = _read_rgb(p, "sRGB IEC61966-2.1")
@@ -49,11 +50,11 @@ def main():
                     raw = net(patch)[0, :, y0 - iy0:y1 - iy0, x0 - ix0:x1 - ix0]
                     oog += int(((raw < 0) | (raw > 1)).any(dim=0).sum())
                     out[y0:y1, x0:x1] = (raw.clamp(0, 1).cpu().permute(1, 2, 0).numpy() * 255 + 0.5).astype(np.uint8)
-        Image.fromarray(out).save(OUT / f"{p.stem}.png", icc_profile=model["icc"])
+        Image.fromarray(out).save(out_dir / f"{p.stem}.png", icc_profile=model["icc"])
         rows.append({"method": "direct_unet", "image": p.stem, "pixels": h * w,
                      "out_of_gamut_pct_preclip": 100.0 * oog / (h * w)})
         print(f"{p.stem}: OOG before clipping {100.0 * oog / (h * w):.4f}%", flush=True)
-    with (OUT / "direct_unet_oog_preclip.csv").open("w", newline="", encoding="utf-8") as f:
+    with (out_dir / "direct_unet_oog_preclip.csv").open("w", newline="", encoding="utf-8") as f:
         wr = csv.DictWriter(f, fieldnames=list(rows[0])); wr.writeheader(); wr.writerows(rows)
 
 
