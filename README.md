@@ -80,8 +80,8 @@ python evaluate_fair_comparison.py    # CIEDE2000, hue error, PSNR, SSIM, LDR-FL
 ```bash
 python measure_oog_tolerance.py       # out-of-gamut rate of the learned models, strict and with a 1e-3 threshold
 python evaluate.py --checkpoint outputs/pic_v2/best.pt --output outputs/pic_v2/test_evaluation   # 256x256 crop ablation
-python evaluate.py --checkpoint outputs/best.pt --output outputs/comparison/evaluation_256        # trajectory ablation (Table 3)
-python field_ablation_v2.py           # inference-time field ablation (Table 4)
+python evaluate.py --checkpoint outputs/best.pt --output outputs/comparison/evaluation_256        # trajectory ablation (Table 3, upper part)
+python field_ablation_v2.py           # inference-time field ablation (Table 3, lower part)
 python reproduce_liu_experiment.py    # numerical EOTF experiment of Liu et al. (Methods)
 ```
 
@@ -106,7 +106,7 @@ python skipped_batches_analysis.py outputs/stable/skipped_by_image.json <trainin
 bash outputs/stable/run2.sh           # five-field and four-field (no hue) PIC-Gamut, seed 17, both fixes -> outputs/stable, scores -> outputs/comparison/stable2
 ```
 
-**Cross-camera test without retraining** (Table 5)
+**Cross-camera test without retraining** (Table 4)
 
 Download the RAW images (first archive part per camera) and `*_gt.mat` files of the NUS 8-camera dataset (Cheng et al. 2014), extract the RAWs to `outputs/nus/raw/<camera>/` and place the ground-truth files as `outputs/nus/zips/<camera>_gt.mat`. Requires `rawpy`.
 
@@ -134,13 +134,13 @@ python generate_flip_pdfs.py          # full-resolution FLIP maps of all test im
 
 * `outputs/comparison/fair_comparison/per_image.csv` – per-image metrics of all methods (the source of Tables 1 and 2).
 * `results/oog_tolerance_*.csv` – out-of-gamut measurements of the learned models.
-* `results/field_ablation.json` – Table 4 and the field statistics.
+* `results/field_ablation.json` – lower part of Table 3 and the field statistics.
 * `results/flip_means.csv` – mean FLIP per image for the FLIP maps.
 * `results/training_*.jsonl` – training logs of the three learned models.
 * `outputs/global/*.json` – fitted global baselines (chroma scale; five constants).
 * `outputs/seeds/*/best.pt` – checkpoints of the seed study; `outputs/comparison/seeds/*/quick_scores.json` – their per-image scores.
 * `outputs/stable/{fix2_s17,nohue2_s17}/` – five- and four-field models retrained with both numerical fixes (checkpoint, training log with zero skipped batches); `outputs/comparison/stable2/*/quick_scores.json` – their full-resolution per-image scores; `outputs/stable/skipped_by_image.json` – skipped-batch analysis.
-* `results/nus/nus_results.jsonl` – per-image cross-camera results with edited inputs (360 images, 7 methods); `results/nus/nus_summary.json` – their summary. Table 5 is the `new7` entry (302 images, seven unseen cameras); the Canon EOS-1Ds Mark III images are included for reference only, because the training data were rendered from that camera's images.
+* `results/nus/nus_results.jsonl` – per-image cross-camera results with edited inputs (360 images, 7 methods); `results/nus/nus_summary.json` – their summary. Table 4 is the `new7` entry (302 images, seven unseen cameras); the Canon EOS-1Ds Mark III images are included for reference only, because the training data were rendered from that camera's images.
 * `results/nus/control_unedited/` – the same files for the control without the edit, in which the colorimetric conversion is the most accurate method.
 * `outputs/comparison/fair_comparison/summary*.json`, `table*.md` – paired statistics, including the comparison against PIC-Gamut with the final boundary projection.
 
