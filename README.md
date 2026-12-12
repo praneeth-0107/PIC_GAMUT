@@ -111,8 +111,13 @@ bash outputs/stable/run2.sh           # five-field and four-field (no hue) PIC-G
 Download the RAW images (first archive part per camera) and `*_gt.mat` files of the NUS 8-camera dataset (Cheng et al. 2014), extract the RAWs to `outputs/nus/raw/<camera>/` and place the ground-truth files as `outputs/nus/zips/<camera>_gt.mat`. Requires `rawpy`.
 
 ```bash
-python nus_eval.py --threads 4        # LibRaw rendering (nus_render.py) and all methods -> outputs/nus/results/*.jsonl
-python nus_summary.py                 # per-camera means, medians, P95 and Wilcoxon tests -> outputs/nus/summary.json
+# main test: sRGB inputs with the simulated Camera Raw edit, unedited Adobe RGB references
+python nus_eval.py --pipelines B --out outputs/nus/results_B --threads 4
+python nus_summary.py B               # per-camera means, medians, P95 and Wilcoxon tests -> outputs/nus/summary_B.json
+
+# control: the same images without the edit
+python nus_eval.py --pipelines A --out outputs/nus/results --threads 4
+python nus_summary.py A               # -> outputs/nus/summary.json
 ```
 
 **5. Figures**
@@ -135,7 +140,8 @@ python generate_flip_pdfs.py          # full-resolution FLIP maps of all test im
 * `outputs/global/*.json` – fitted global baselines (chroma scale; five constants).
 * `outputs/seeds/*/best.pt` – checkpoints of the seed study; `outputs/comparison/seeds/*/quick_scores.json` – their per-image scores.
 * `outputs/stable/{fix2_s17,nohue2_s17}/` – five- and four-field models retrained with both numerical fixes (checkpoint, training log with zero skipped batches); `outputs/comparison/stable2/*/quick_scores.json` – their full-resolution per-image scores; `outputs/stable/skipped_by_image.json` – skipped-batch analysis.
-* `results/nus/nus_results.jsonl` – per-image cross-camera results (360 images, 7 methods); `results/nus/nus_summary.json` – the summary behind Table 5.
+* `results/nus/nus_results.jsonl` – per-image cross-camera results with edited inputs (360 images, 7 methods); `results/nus/nus_summary.json` – their summary. Table 5 is the `new7` entry (302 images, seven unseen cameras); the Canon EOS-1Ds Mark III images are included for reference only, because the training data were rendered from that camera's images.
+* `results/nus/control_unedited/` – the same files for the control without the edit, in which the colorimetric conversion is the most accurate method.
 * `outputs/comparison/fair_comparison/summary*.json`, `table*.md` – paired statistics, including the comparison against PIC-Gamut with the final boundary projection.
 
 ## Citation

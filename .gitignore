@@ -40,3 +40,4 @@ outputs/comparison/direct_unet/*
 !outputs/nus/
 outputs/nus/*
 !outputs/nus/run_nus.sh
+!outputs/nus/run_nus_control_unedited.sh
