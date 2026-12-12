@@ -106,7 +106,10 @@ class DisplayModel(nn.Module):
             a2, b2 = a2*cap, b2*cap
         mapped_xyz = oklab_to_xyz(torch.cat((L, a2, b2), dim=1))
         linear_target = torch.einsum('ij,bjhw->bihw', torch.linalg.inv(self.target_matrix), mapped_xyz)
-        encoded = linear_to_adobe(linear_target)
+        # The encoding x**(256/563) has an infinite derivative at x = 0. Pure black pixels whose
+        # lightness the field clips to 0 reach exactly 0 here and would give NaN gradients
+        # (inf * 0); flooring at 1e-10 changes the output by < 3e-5 (far below one 8-bit step).
+        encoded = linear_to_adobe(linear_target.clamp_min(1e-10))
         return encoded.clamp(0, 1), {'xyz': mapped_xyz, 'chromaticity':self.xyz_to_chromaticity(mapped_xyz), 'linear_target': linear_target,
             'gamut_mask': ((linear_target >= 0) & (linear_target <= 1)).all(1, keepdim=True),
             'eotf_field': eotf_field, 'curvature': curvature, 'trajectory':trajectory}

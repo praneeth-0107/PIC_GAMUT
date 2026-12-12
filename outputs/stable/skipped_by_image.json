@@ -1,0 +1,511 @@
+{
+ "logs": {
+  "outputs/seeds/pic_v2_scratch_s17.log": {
+   "seed": 17,
+   "skipped_image_slots": 638,
+   "image_slots": 2400
+  },
+  "outputs/seeds/pic_v2_scratch_s18.log": {
+   "seed": 18,
+   "skipped_image_slots": 280,
+   "image_slots": 1120
+  },
+  "outputs/seeds/pic_v2_scratch_s19.log": {
+   "seed": 19,
+   "skipped_image_slots": 482,
+   "image_slots": 1840
+  },
+  "outputs/stable/fix_s17.log": {
+   "seed": 17,
+   "skipped_image_slots": 342,
+   "image_slots": 1920
+  },
+  "outputs/stable/nohue_s17.log": {
+   "seed": 17,
+   "skipped_image_slots": 126,
+   "image_slots": 1280
+  }
+ },
+ "images": {
+  "Canon1DsMkIII_0001": {
+   "skipped": 18,
+   "seen": 107,
+   "neutral_both": 7.790242165242165e-05,
+   "neutral_dark": 7.357450933839822e-05
+  },
+  "Canon1DsMkIII_0002": {
+   "skipped": 36,
+   "seen": 107,
+   "neutral_both": 0.0006178927119098059,
+   "neutral_dark": 0.00028911405447196045
+  },
+  "Canon1DsMkIII_0003": {
+   "skipped": 42,
+   "seen": 107,
+   "neutral_both": 0.0033866151654613195,
+   "neutral_dark": 0.003026875289161614
+  },
+  "Canon1DsMkIII_0006": {
+   "skipped": 25,
+   "seen": 107,
+   "neutral_both": 0.007859250964886648,
+   "neutral_dark": 0.0015370271446660335
+  },
+  "Canon1DsMkIII_0007": {
+   "skipped": 27,
+   "seen": 107,
+   "neutral_both": 0.001274118361458105,
+   "neutral_dark": 0.00033757716049382714
+  },
+  "Canon1DsMkIII_0008": {
+   "skipped": 32,
+   "seen": 107,
+   "neutral_both": 0.002155300332383666,
+   "neutral_dark": 0.0010818354000779215
+  },
+  "Canon1DsMkIII_0009": {
+   "skipped": 28,
+   "seen": 107,
+   "neutral_both": 0.006898216633793557,
+   "neutral_dark": 0.0005779903115640295
+  },
+  "Canon1DsMkIII_0010": {
+   "skipped": 50,
+   "seen": 107,
+   "neutral_both": 0.00671016646577544,
+   "neutral_dark": 0.006430278949643266
+  },
+  "Canon1DsMkIII_0011": {
+   "skipped": 33,
+   "seen": 107,
+   "neutral_both": 0.00444690612292108,
+   "neutral_dark": 0.0038577868939781335
+  },
+  "Canon1DsMkIII_0013": {
+   "skipped": 27,
+   "seen": 107,
+   "neutral_both": 0.0011333898720383762,
+   "neutral_dark": 0.0005967763045754499
+  },
+  "Canon1DsMkIII_0016": {
+   "skipped": 23,
+   "seen": 107,
+   "neutral_both": 0.006185014732023279,
+   "neutral_dark": 0.003708307460978401
+  },
+  "Canon1DsMkIII_0017": {
+   "skipped": 27,
+   "seen": 107,
+   "neutral_both": 0.0005744233508656586,
+   "neutral_dark": 0.00047540452187888084
+  },
+  "Canon1DsMkIII_0019": {
+   "skipped": 58,
+   "seen": 107,
+   "neutral_both": 0.0292294356630628,
+   "neutral_dark": 0.02900229160579054
+  },
+  "Canon1DsMkIII_0020": {
+   "skipped": 33,
+   "seen": 107,
+   "neutral_both": 0.009881670121387002,
+   "neutral_dark": 0.00942291141610052
+  },
+  "Canon1DsMkIII_0021": {
+   "skipped": 27,
+   "seen": 107,
+   "neutral_both": 0.00292885520917038,
+   "neutral_dark": 0.0028304070938953417
+  },
+  "Canon1DsMkIII_0022": {
+   "skipped": 9,
+   "seen": 107,
+   "neutral_both": 0.00241445191698931,
+   "neutral_dark": 0.0010865913476757493
+  },
+  "Canon1DsMkIII_0023": {
+   "skipped": 36,
+   "seen": 107,
+   "neutral_both": 0.0024170201286921374,
+   "neutral_dark": 0.0011162209012102174
+  },
+  "Canon1DsMkIII_0024": {
+   "skipped": 15,
+   "seen": 107,
+   "neutral_both": 0.001553244925974627,
+   "neutral_dark": 7.714147003676918e-05
+  },
+  "Canon1DsMkIII_0025": {
+   "skipped": 40,
+   "seen": 107,
+   "neutral_both": 0.0006266436554898093,
+   "neutral_dark": 0.00013706640976940122
+  },
+  "Canon1DsMkIII_0026": {
+   "skipped": 10,
+   "seen": 107,
+   "neutral_both": 8.35619992938369e-05,
+   "neutral_dark": 4.3897396327951885e-05
+  },
+  "Canon1DsMkIII_0027": {
+   "skipped": 34,
+   "seen": 107,
+   "neutral_both": 0.0005325710120047727,
+   "neutral_dark": 0.00040729935227798474
+  },
+  "Canon1DsMkIII_0031": {
+   "skipped": 44,
+   "seen": 107,
+   "neutral_both": 0.000210736038059756,
+   "neutral_dark": 0.00017663589378332967
+  },
+  "Canon1DsMkIII_0033": {
+   "skipped": 28,
+   "seen": 107,
+   "neutral_both": 0.0003099926644264251,
+   "neutral_dark": 6.634546898969975e-05
+  },
+  "Canon1DsMkIII_0034": {
+   "skipped": 25,
+   "seen": 107,
+   "neutral_both": 0.000854501104901746,
+   "neutral_dark": 0.0006125660506002387
+  },
+  "Canon1DsMkIII_0035": {
+   "skipped": 20,
+   "seen": 107,
+   "neutral_both": 0.003718485188837753,
+   "neutral_dark": 0.001754801985170575
+  },
+  "Canon1DsMkIII_0037": {
+   "skipped": 23,
+   "seen": 107,
+   "neutral_both": 0.04828261781052914,
+   "neutral_dark": 0.0021312352375386563
+  },
+  "Canon1DsMkIII_0038": {
+   "skipped": 37,
+   "seen": 107,
+   "neutral_both": 0.020785108024691357,
+   "neutral_dark": 0.01834877874875204
+  },
+  "Canon1DsMkIII_0039": {
+   "skipped": 18,
+   "seen": 107,
+   "neutral_both": 0.0004521954976014805,
+   "neutral_dark": 0.00043597771629288724
+  },
+  "Canon1DsMkIII_0040": {
+   "skipped": 26,
+   "seen": 107,
+   "neutral_both": 0.0029267150327513575,
+   "neutral_dark": 0.0011567415747437116
+  },
+  "Canon1DsMkIII_0041": {
+   "skipped": 75,
+   "seen": 107,
+   "neutral_both": 0.004663444417050186,
+   "neutral_dark": 0.0042139598095794675
+  },
+  "Canon1DsMkIII_0042": {
+   "skipped": 15,
+   "seen": 107,
+   "neutral_both": 0.002473806143010203,
+   "neutral_dark": 4.518150217936543e-05
+  },
+  "Canon1DsMkIII_0043": {
+   "skipped": 13,
+   "seen": 107,
+   "neutral_both": 0.01372214536610904,
+   "neutral_dark": 6.5156482090242774e-06
+  },
+  "Canon1DsMkIII_0044": {
+   "skipped": 14,
+   "seen": 107,
+   "neutral_both": 0.00387695336279738,
+   "neutral_dark": 1.6217781308593273e-05
+  },
+  "Canon1DsMkIII_0045": {
+   "skipped": 20,
+   "seen": 107,
+   "neutral_both": 0.00954309421189763,
+   "neutral_dark": 0.0017239358852606716
+  },
+  "Canon1DsMkIII_0046": {
+   "skipped": 21,
+   "seen": 107,
+   "neutral_both": 0.001189842970024594,
+   "neutral_dark": 0.0006850942514671147
+  },
+  "Canon1DsMkIII_0047": {
+   "skipped": 10,
+   "seen": 107,
+   "neutral_both": 6.596499318187353e-05,
+   "neutral_dark": 5.255322095599873e-05
+  },
+  "Canon1DsMkIII_0048": {
+   "skipped": 19,
+   "seen": 107,
+   "neutral_both": 0.00024160213796965935,
+   "neutral_dark": 0.00011999255789319892
+  },
+  "Canon1DsMkIII_0049": {
+   "skipped": 9,
+   "seen": 107,
+   "neutral_both": 0.06832432366620401,
+   "neutral_dark": 0.00037980997516253926
+  },
+  "Canon1DsMkIII_0050": {
+   "skipped": 9,
+   "seen": 107,
+   "neutral_both": 0.013951096683468478,
+   "neutral_dark": 0.0011104186451408673
+  },
+  "Canon1DsMkIII_0051": {
+   "skipped": 30,
+   "seen": 107,
+   "neutral_both": 0.01754963687388901,
+   "neutral_dark": 0.002122817210290501
+  },
+  "Canon1DsMkIII_0052": {
+   "skipped": 21,
+   "seen": 107,
+   "neutral_both": 0.0002650489596269511,
+   "neutral_dark": 0.00011423786129982711
+  },
+  "Canon1DsMkIII_0053": {
+   "skipped": 30,
+   "seen": 107,
+   "neutral_both": 0.001983182588818273,
+   "neutral_dark": 0.001109657693525215
+  },
+  "Canon1DsMkIII_0054": {
+   "skipped": 31,
+   "seen": 107,
+   "neutral_both": 0.00108602063396401,
+   "neutral_dark": 0.00023465845447683055
+  },
+  "Canon1DsMkIII_0056": {
+   "skipped": 16,
+   "seen": 107,
+   "neutral_both": 0.00037205778057807973,
+   "neutral_dark": 0.00017116655404582755
+  },
+  "Canon1DsMkIII_0057": {
+   "skipped": 23,
+   "seen": 107,
+   "neutral_both": 0.0072619039465994595,
+   "neutral_dark": 0.0020601338209511287
+  },
+  "Canon1DsMkIII_0058": {
+   "skipped": 23,
+   "seen": 107,
+   "neutral_both": 0.026233141116955218,
+   "neutral_dark": 0.0005725685313025057
+  },
+  "Canon1DsMkIII_0059": {
+   "skipped": 18,
+   "seen": 107,
+   "neutral_both": 0.0013043186287043124,
+   "neutral_dark": 0.0009939930479460394
+  },
+  "Canon1DsMkIII_0060": {
+   "skipped": 16,
+   "seen": 107,
+   "neutral_both": 0.00024773731037085737,
+   "neutral_dark": 0.0001719750651374583
+  },
+  "Canon1DsMkIII_0061": {
+   "skipped": 12,
+   "seen": 107,
+   "neutral_both": 0.0029981969251467113,
+   "neutral_dark": 4.075847091338544e-05
+  },
+  "Canon1DsMkIII_0062": {
+   "skipped": 45,
+   "seen": 107,
+   "neutral_both": 0.0019350048396522756,
+   "neutral_dark": 0.0010750819544890057
+  },
+  "Canon1DsMkIII_0063": {
+   "skipped": 18,
+   "seen": 107,
+   "neutral_both": 0.0007003132837801641,
+   "neutral_dark": 0.00044211288869408527
+  },
+  "Canon1DsMkIII_0064": {
+   "skipped": 15,
+   "seen": 107,
+   "neutral_both": 0.003978255046631115,
+   "neutral_dark": 9.51189519565588e-08
+  },
+  "Canon1DsMkIII_0066": {
+   "skipped": 15,
+   "seen": 107,
+   "neutral_both": 0.013919707429322813,
+   "neutral_dark": 0.0006468564327805781
+  },
+  "Canon1DsMkIII_0067": {
+   "skipped": 25,
+   "seen": 107,
+   "neutral_both": 0.0005558751552341296,
+   "neutral_dark": 8.70338410402513e-06
+  },
+  "Canon1DsMkIII_0068": {
+   "skipped": 31,
+   "seen": 107,
+   "neutral_both": 7.428790147807242e-05,
+   "neutral_dark": 3.695371283512309e-05
+  },
+  "Canon1DsMkIII_0069": {
+   "skipped": 15,
+   "seen": 107,
+   "neutral_both": 0.014237642526237613,
+   "neutral_dark": 0.00010301382496895317
+  },
+  "Canon1DsMkIII_0071": {
+   "skipped": 7,
+   "seen": 107,
+   "neutral_both": 0.0005485509959334745,
+   "neutral_dark": 0.00033843323106143617
+  },
+  "Canon1DsMkIII_0072": {
+   "skipped": 26,
+   "seen": 107,
+   "neutral_both": 0.004817822476075681,
+   "neutral_dark": 0.0023843943281710374
+  },
+  "Canon1DsMkIII_0073": {
+   "skipped": 36,
+   "seen": 107,
+   "neutral_both": 0.01820201020588307,
+   "neutral_dark": 0.011930437227579322
+  },
+  "Canon1DsMkIII_0074": {
+   "skipped": 19,
+   "seen": 107,
+   "neutral_both": 0.017879604518226313,
+   "neutral_dark": 0.009403412030949423
+  },
+  "Canon1DsMkIII_0075": {
+   "skipped": 25,
+   "seen": 107,
+   "neutral_both": 0.004845026496335257,
+   "neutral_dark": 0.002608827495312538
+  },
+  "Canon1DsMkIII_0077": {
+   "skipped": 12,
+   "seen": 107,
+   "neutral_both": 0.006519120050770692,
+   "neutral_dark": 0.0005615347328755448
+  },
+  "Canon1DsMkIII_0078": {
+   "skipped": 16,
+   "seen": 107,
+   "neutral_both": 0.010252063320305841,
+   "neutral_dark": 0.0005724258528745709
+  },
+  "Canon1DsMkIII_0079": {
+   "skipped": 17,
+   "seen": 107,
+   "neutral_both": 0.0047115270472642265,
+   "neutral_dark": 0.0014913224882509072
+  },
+  "Canon1DsMkIII_0080": {
+   "skipped": 20,
+   "seen": 107,
+   "neutral_both": 0.009413637318284753,
+   "neutral_dark": 0.005922058389339372
+  },
+  "Canon1DsMkIII_0081": {
+   "skipped": 13,
+   "seen": 107,
+   "neutral_both": 0.04041081114398422,
+   "neutral_dark": 0.001111702750992281
+  },
+  "Canon1DsMkIII_0083": {
+   "skipped": 12,
+   "seen": 107,
+   "neutral_both": 0.010468649173910926,
+   "neutral_dark": 0.0026376960972313537
+  },
+  "Canon1DsMkIII_0084": {
+   "skipped": 27,
+   "seen": 107,
+   "neutral_both": 0.004121789545133562,
+   "neutral_dark": 0.0005332844041444468
+  },
+  "Canon1DsMkIII_0085": {
+   "skipped": 21,
+   "seen": 107,
+   "neutral_both": 0.03526273566671537,
+   "neutral_dark": 0.0005269589938393357
+  },
+  "Canon1DsMkIII_0086": {
+   "skipped": 17,
+   "seen": 107,
+   "neutral_both": 0.0031358816081038304,
+   "neutral_dark": 6.563207685002557e-06
+  },
+  "Canon1DsMkIII_0088": {
+   "skipped": 13,
+   "seen": 107,
+   "neutral_both": 0.002849668681666545,
+   "neutral_dark": 0.0003465183419777437
+  },
+  "Canon1DsMkIII_0090": {
+   "skipped": 7,
+   "seen": 107,
+   "neutral_both": 0.005551902987800424,
+   "neutral_dark": 0.0038450409544159543
+  },
+  "Canon1DsMkIII_0091": {
+   "skipped": 15,
+   "seen": 107,
+   "neutral_both": 0.0003010039234665303,
+   "neutral_dark": 8.560705676090291e-05
+  },
+  "Canon1DsMkIII_0092": {
+   "skipped": 11,
+   "seen": 107,
+   "neutral_both": 0.003976590464971876,
+   "neutral_dark": 0.0008081306158229235
+  },
+  "Canon1DsMkIII_0093": {
+   "skipped": 17,
+   "seen": 107,
+   "neutral_both": 0.001310216003725619,
+   "neutral_dark": 6.201755667567634e-05
+  },
+  "Canon1DsMkIII_0094": {
+   "skipped": 15,
+   "seen": 107,
+   "neutral_both": 0.06158200699466725,
+   "neutral_dark": 5.440804051915163e-05
+  },
+  "Canon1DsMkIII_0096": {
+   "skipped": 38,
+   "seen": 107,
+   "neutral_both": 0.0019238283627973799,
+   "neutral_dark": 0.0013469319191808508
+  },
+  "Canon1DsMkIII_0097": {
+   "skipped": 18,
+   "seen": 107,
+   "neutral_both": 0.002743991526042808,
+   "neutral_dark": 0.0011042834727396694
+  },
+  "Canon1DsMkIII_0099": {
+   "skipped": 13,
+   "seen": 107,
+   "neutral_both": 9.702133099568997e-05,
+   "neutral_dark": 4.1709660432951034e-05
+  },
+  "Canon1DsMkIII_0100": {
+   "skipped": 13,
+   "seen": 107,
+   "neutral_both": 0.005536636396011396,
+   "neutral_dark": 1.902379039131176e-07
+  }
+ }
+}

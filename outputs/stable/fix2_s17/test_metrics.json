@@ -1,0 +1,174 @@
+{
+  "analytical": {
+    "delta_e00": 3.6403404474258423,
+    "psnr": 29.57598006084813,
+    "ssim_global": 0.9701328873634338,
+    "hue_error_degrees": 7.456891213627886,
+    "chroma_expansion_ratio": 1.2381654024124145,
+    "gamut_clipping_rate": 0.0008331298828125,
+    "physical_validity_rate": 1.0,
+    "boundary_delta_e00": {
+      "interior": 4.895678758621216,
+      "intermediate": 4.834142661094665,
+      "near_boundary": 2.8131879210472106
+    }
+  },
+  "straight": {
+    "delta_e00": 3.6623695135116576,
+    "psnr": 29.253793855652894,
+    "ssim_global": 0.9664445400238038,
+    "hue_error_degrees": 7.456891277660908,
+    "chroma_expansion_ratio": 1.2080846071243285,
+    "gamut_clipping_rate": 0.0004974365234375,
+    "physical_validity_rate": 1.0,
+    "boundary_delta_e00": {
+      "interior": 4.887770997153388,
+      "intermediate": 4.63887312412262,
+      "near_boundary": 2.922601568698883
+    }
+  },
+  "physics_no_curvature": {
+    "delta_e00": 2.7700467467308045,
+    "psnr": 30.52321447713142,
+    "ssim_global": 0.9776300191879272,
+    "hue_error_degrees": 7.65015039166502,
+    "chroma_expansion_ratio": 1.0104647040367127,
+    "gamut_clipping_rate": 0.0006927490234375,
+    "physical_validity_rate": 1.0,
+    "boundary_delta_e00": {
+      "interior": 3.195704711808099,
+      "intermediate": 2.950076127052307,
+      "near_boundary": 2.700490379333496
+    }
+  },
+  "boundary_aware": {
+    "delta_e00": 2.6446160793304445,
+    "psnr": 30.888954107012125,
+    "ssim_global": 0.9799654841423034,
+    "hue_error_degrees": 7.478073145692315,
+    "chroma_expansion_ratio": 1.0267526149749755,
+    "gamut_clipping_rate": 0.001409912109375,
+    "physical_validity_rate": 1.0,
+    "boundary_delta_e00": {
+      "interior": 3.188293695449829,
+      "intermediate": 2.9194948434829713,
+      "near_boundary": 2.4998286962509155
+    }
+  },
+  "full_pic": {
+    "delta_e00": 2.6446160793304445,
+    "psnr": 30.888954107012125,
+    "ssim_global": 0.9799654841423034,
+    "hue_error_degrees": 7.478073145692315,
+    "chroma_expansion_ratio": 1.0267526149749755,
+    "gamut_clipping_rate": 0.001409912109375,
+    "physical_validity_rate": 1.0,
+    "boundary_delta_e00": {
+      "interior": 3.188293695449829,
+      "intermediate": 2.9194948434829713,
+      "near_boundary": 2.4998286962509155
+    }
+  },
+  "fixed_curvature": {
+    "delta_e00": 3.7808264017105104,
+    "psnr": 29.05692958016639,
+    "ssim_global": 0.9640035033226013,
+    "hue_error_degrees": 7.900763970167563,
+    "chroma_expansion_ratio": 1.208084237575531,
+    "gamut_clipping_rate": 0.00057220458984375,
+    "physical_validity_rate": 1.0,
+    "boundary_delta_e00": {
+      "interior": 4.8563385009765625,
+      "intermediate": 4.614797759056091,
+      "near_boundary": 3.153802275657654
+    }
+  },
+  "logarithmic_spiral": {
+    "delta_e00": 3.7266245126724242,
+    "psnr": 29.097648148315187,
+    "ssim_global": 0.9642881512641907,
+    "hue_error_degrees": 7.519747235420202,
+    "chroma_expansion_ratio": 1.2080845952033996,
+    "gamut_clipping_rate": 0.00052032470703125,
+    "physical_validity_rate": 1.0,
+    "boundary_delta_e00": {
+      "interior": 4.837304804060194,
+      "intermediate": 4.572812962532043,
+      "near_boundary": 3.0852960348129272
+    }
+  },
+  "archimedean_spiral": {
+    "delta_e00": 3.838989496231079,
+    "psnr": 28.94856226794016,
+    "ssim_global": 0.9626594126224518,
+    "hue_error_degrees": 7.992153715531332,
+    "chroma_expansion_ratio": 1.2080833673477174,
+    "gamut_clipping_rate": 0.000616455078125,
+    "physical_validity_rate": 1.0,
+    "boundary_delta_e00": {
+      "interior": 4.8286641703711615,
+      "intermediate": 4.60618040561676,
+      "near_boundary": 3.280926322937012
+    }
+  },
+  "spline": {
+    "delta_e00": 3.8655678987503053,
+    "psnr": 28.916722944979107,
+    "ssim_global": 0.9622315764427185,
+    "hue_error_degrees": 8.127413829967114,
+    "chroma_expansion_ratio": 1.2080831050872802,
+    "gamut_clipping_rate": 0.00062103271484375,
+    "physical_validity_rate": 1.0,
+    "boundary_delta_e00": {
+      "interior": 4.826327138476902,
+      "intermediate": 4.620508074760437,
+      "near_boundary": 3.3258601665496825
+    }
+  },
+  "boundary_dependent": {
+    "delta_e00": 3.9024921655654907,
+    "psnr": 28.853809854417925,
+    "ssim_global": 0.9614542543888092,
+    "hue_error_degrees": 8.251596530163562,
+    "chroma_expansion_ratio": 1.2080826163291931,
+    "gamut_clipping_rate": 0.00062408447265625,
+    "physical_validity_rate": 1.0,
+    "boundary_delta_e00": {
+      "interior": 4.83843461672465,
+      "intermediate": 4.623728823661804,
+      "near_boundary": 3.385885214805603
+    }
+  },
+  "boundary_normal_tangential": {
+    "delta_e00": 3.7880215883255004,
+    "psnr": 28.98532429181979,
+    "ssim_global": 0.9633849143981934,
+    "hue_error_degrees": 7.810340312373211,
+    "chroma_expansion_ratio": 1.208083975315094,
+    "gamut_clipping_rate": 0.00062408447265625,
+    "physical_validity_rate": 1.0,
+    "boundary_delta_e00": {
+      "interior": 4.8780631754133434,
+      "intermediate": 4.583420085906982,
+      "near_boundary": 3.175595831871033
+    }
+  },
+  "trainable_parameters": 972421,
+  "images": 10,
+  "evaluation_split": "test",
+  "crop_size": 256,
+  "mean_inference_seconds_per_image": {
+    "analytical": 0.04760849999729544,
+    "straight": 0.2726900100009516,
+    "physics_no_curvature": 1.5497618000023068,
+    "boundary_aware": 1.4221036400005687,
+    "full_pic": 1.4221036400005687,
+    "direct_rgb": 0.0,
+    "fixed_curvature": 0.45002003999979934,
+    "logarithmic_spiral": 0.3758118700003251,
+    "archimedean_spiral": 0.1485913399985293,
+    "spline": 0.13373490000376478,
+    "boundary_dependent": 0.28091300999803936,
+    "boundary_normal_tangential": 0.2179886899990379
+  }
+}

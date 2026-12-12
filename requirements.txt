@@ -8,3 +8,4 @@ matplotlib>=3.8
 PyMuPDF>=1.23
 flip-evaluator>=1.7
 pytest>=8.0
+rawpy>=0.19  # cross-camera NUS test only

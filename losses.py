@@ -18,7 +18,7 @@ def total_loss(pred,target,aux,fields,weights):
     rgb=F.l1_loss(pred,target)
     pred_xyz=linear_adobe_to_xyz(adobe_to_linear(pred.clamp(0,1)))
     target_xyz=linear_adobe_to_xyz(adobe_to_linear(target.clamp(0,1)))
-    de=delta_e_2000(xyz_to_lab(pred_xyz),xyz_to_lab(target_xyz)).mean()/100.0
+    de=delta_e_2000(xyz_to_lab(pred_xyz),xyz_to_lab(target_xyz),stable=bool(weights.get('stable_de',False))).mean()/100.0
     desired_xyz=linear_adobe_to_xyz(adobe_to_linear(target.clamp(0,1)))
     physical=F.l1_loss(aux['xyz'],desired_xyz)
     # Hue-changing fields are penalised towards zero (v1: curvature; v2 also hue rotation).

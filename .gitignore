@@ -33,3 +33,10 @@ outputs/comparison/pic_v2/*
 !outputs/comparison/direct_unet/
 outputs/comparison/direct_unet/*
 !outputs/comparison/direct_unet/direct_unet_oog_preclip.csv
+
+# second revision: stable retraining, four-field model, cross-camera test
+!outputs/stable/
+!outputs/comparison/stable2/
+!outputs/nus/
+outputs/nus/*
+!outputs/nus/run_nus.sh

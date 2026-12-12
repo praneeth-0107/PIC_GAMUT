@@ -67,12 +67,13 @@ def in_adobe_gamut(xyz, tolerance=1e-5):
     return ((rgb >= -tolerance) & (rgb <= 1 + tolerance)).all(dim=1, keepdim=True)
 
 
-def delta_e_2000(lab1, lab2):
+def delta_e_2000(lab1, lab2, stable=False):
     """CIEDE2000 on CIELAB tensors in channel-first layout; white D65."""
     L1, a1, b1 = lab1.unbind(1); L2, a2, b2 = lab2.unbind(1)
     C1 = torch.sqrt(a1*a1 + b1*b1 + 1e-12); C2 = torch.sqrt(a2*a2 + b2*b2 + 1e-12)
     Cbar = (C1+C2)/2
-    G = 0.5 * (1 - torch.sqrt(Cbar.pow(7)/(Cbar.pow(7)+25.0**7+1e-12)))
+    eps7 = 1e-12 if stable else 0.0  # Cbar**7 underflows to 0 at neutral pixels; sqrt'(0) is infinite
+    G = 0.5 * (1 - torch.sqrt(Cbar.pow(7)/(Cbar.pow(7)+25.0**7+1e-12)+eps7))
     ap1=(1+G)*a1; ap2=(1+G)*a2
     cp1=torch.sqrt(ap1*ap1+b1*b1+1e-12); cp2=torch.sqrt(ap2*ap2+b2*b2+1e-12)
     # atan2 has an undefined derivative at (0, 0), which occurs for neutral
@@ -89,7 +90,7 @@ def delta_e_2000(lab1, lab2):
     hbar=torch.where(cp1*cp2 < 1e-12,hsum,torch.where(hdiff<=torch.pi,hsum/2,torch.where(hsum<2*torch.pi,(hsum+2*torch.pi)/2,(hsum-2*torch.pi)/2)))
     T=1-0.17*torch.cos(hbar-torch.deg2rad(torch.tensor(30.,device=lab1.device)) )+0.24*torch.cos(2*hbar)+0.32*torch.cos(3*hbar+torch.deg2rad(torch.tensor(6.,device=lab1.device)))-0.20*torch.cos(4*hbar-torch.deg2rad(torch.tensor(63.,device=lab1.device)))
     dtheta=torch.deg2rad(torch.tensor(30.,device=lab1.device))*torch.exp(-((torch.rad2deg(hbar)-275)/25)**2)
-    Rc=2*torch.sqrt(cpbar.pow(7)/(cpbar.pow(7)+25.0**7+1e-12))
+    Rc=2*torch.sqrt(cpbar.pow(7)/(cpbar.pow(7)+25.0**7+1e-12)+eps7)
     Sl=1+0.015*(Lbar-50)**2/torch.sqrt(20+(Lbar-50)**2); Sc=1+0.045*cpbar; Sh=1+0.015*cpbar*T
     Rt=-torch.sin(2*dtheta)*Rc
     x=dL/Sl; y=dC/Sc; z=dH/Sh

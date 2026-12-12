@@ -97,6 +97,24 @@ bash outputs/seeds/score_seeds.sh     # full-resolution outputs and scores -> ou
 python score_quick.py <folder>        # mean CIEDE2000 of any output folder
 ```
 
+**Training stability and four-field model** (second revision)
+
+Non-finite gradients had two sources, both fixed: the square roots of the CIEDE2000 rotation term at exactly neutral pixels (`delta_e_2000(..., stable=True)`, used in the loss only when `loss.stable_de: true`; evaluation uses the unmodified formula), and the infinite derivative of the Adobe RGB encoding at zero for pure black pixels (`models/display_model.py` floors the linear output at 1e-10, which leaves 8-bit outputs unchanged).
+
+```bash
+python skipped_batches_analysis.py outputs/stable/skipped_by_image.json <training logs>   # which images the skipped batches contained
+bash outputs/stable/run2.sh           # five-field and four-field (no hue) PIC-Gamut, seed 17, both fixes -> outputs/stable, scores -> outputs/comparison/stable2
+```
+
+**Cross-camera test without retraining** (Table 5)
+
+Download the RAW images (first archive part per camera) and `*_gt.mat` files of the NUS 8-camera dataset (Cheng et al. 2014), extract the RAWs to `outputs/nus/raw/<camera>/` and place the ground-truth files as `outputs/nus/zips/<camera>_gt.mat`. Requires `rawpy`.
+
+```bash
+python nus_eval.py --threads 4        # LibRaw rendering (nus_render.py) and all methods -> outputs/nus/results/*.jsonl
+python nus_summary.py                 # per-camera means, medians, P95 and Wilcoxon tests -> outputs/nus/summary.json
+```
+
 **5. Figures**
 
 ```bash
@@ -116,6 +134,8 @@ python generate_flip_pdfs.py          # full-resolution FLIP maps of all test im
 * `results/training_*.jsonl` – training logs of the three learned models.
 * `outputs/global/*.json` – fitted global baselines (chroma scale; five constants).
 * `outputs/seeds/*/best.pt` – checkpoints of the seed study; `outputs/comparison/seeds/*/quick_scores.json` – their per-image scores.
+* `outputs/stable/{fix2_s17,nohue2_s17}/` – five- and four-field models retrained with both numerical fixes (checkpoint, training log with zero skipped batches); `outputs/comparison/stable2/*/quick_scores.json` – their full-resolution per-image scores; `outputs/stable/skipped_by_image.json` – skipped-batch analysis.
+* `results/nus/nus_results.jsonl` – per-image cross-camera results (360 images, 7 methods); `results/nus/nus_summary.json` – the summary behind Table 5.
 * `outputs/comparison/fair_comparison/summary*.json`, `table*.md` – paired statistics, including the comparison against PIC-Gamut with the final boundary projection.
 
 ## Citation
