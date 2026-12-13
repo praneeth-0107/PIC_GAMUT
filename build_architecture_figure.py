@@ -15,6 +15,8 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+plt.rcParams.update({"font.family": "Arial", "pdf.fonttype": 42})
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Path as MplPath
 
 OUT = Path(__file__).resolve().parent / "research_paper" / "figures"
@@ -23,23 +25,23 @@ BOX_FACE = "#EAF1F8"
 BOX_EDGE = "#4A6A8A"
 TEXT = "#1F2A36"
 ARROW = "#3B4B5C"
-ARROW_WIDTH = 1.8
+ARROW_WIDTH = 1.2
 HEAD = "-|>,head_length=0.6,head_width=0.3"
-HEAD_SCALE = 18
-TITLE_SIZE, BODY_SIZE = 12.5, 10
-TITLE_STEP, LINE_STEP = 0.52, 0.4   # vertical space per title / body line (data units)
-MARGIN = 0.18                       # minimum gap between text and box edge (data units)
+HEAD_SCALE = 10
+TITLE_SIZE, BODY_SIZE = 9, 8   # printed size: the figure is drawn at the text width
+TITLE_STEP, LINE_STEP = 0.56, 0.48   # vertical space per title / body line (data units)
+MARGIN = 0.10                       # minimum gap between text and box edge (data units)
 
 # name: (x, y, width, height, title, lines)
 BLOCKS = {
-    "input": (0.3, 3.7, 3.4, 2.1, "Input image", ["sRGB JPEG", "3 colour channels"]),
-    "cnn": (4.7, 6.8, 4.4, 2.1, "PIC-Gamut CNN", ["U-Net-like predictor", "2 down / 2 up stages", "972,421 parameters"]),
-    "fields": (10.1, 6.8, 4.4, 2.1, "Control fields", ["EOTF exponent, curvature", "Lightness, chroma gain, hue", "Bounded, per pixel"]),
-    "transform": (4.7, 3.7, 4.4, 2.1, "Colour transform", ["sRGB linearisation", "D65 XYZ conversion", "OKLab (L, C, h)"]),
-    "mapper": (10.1, 3.7, 4.4, 2.1, "Gamut mapper", ["OKLab field adjustment", "12-step boundary search", "Soft compression + bend"]),
-    "output": (15.5, 3.7, 3.8, 2.1, "Output image", ["Linear Adobe RGB", "Adobe RGB encoding", "Clamp to [0, 1]"]),
-    "target": (4.7, 0.6, 4.4, 1.7, "Reference target", ["Adobe RGB (1998) TIFF", "16-bit channels"]),
-    "loss": (10.1, 0.6, 4.4, 1.7, "Training objective", ["RGB L1 + $\\Delta E_{00}$ + XYZ loss", "Rotation + smoothness"]),
+    "input": (0.1, 3.75, 3.1, 2.3, "Input image", ["sRGB JPEG", "3 colour channels"]),
+    "cnn": (4.3, 7.1, 4.5, 2.3, "PIC-Gamut CNN", ["U-Net-like predictor", "2 down / 2 up stages", "972,421 parameters"]),
+    "fields": (10.0, 7.1, 4.5, 2.3, "Control fields", ["Exponent, curvature,", "lightness, chroma, hue", "Bounded, per pixel"]),
+    "transform": (4.3, 3.75, 4.5, 2.3, "Colour transform", ["sRGB linearisation", "D65 XYZ conversion", "OKLab (L, C, h)"]),
+    "mapper": (10.0, 3.75, 4.5, 2.3, "Gamut mapper", ["OKLab field adjustment", "12-step boundary search", "Compression + bend"]),
+    "output": (15.7, 3.75, 3.8, 2.3, "Output image", ["Linear Adobe RGB", "Adobe RGB encoding", "Clamp to [0, 1]"]),
+    "target": (4.3, 0.6, 4.5, 1.9, "Reference target", ["Adobe RGB (1998)", "16-bit TIFF"]),
+    "loss": (10.0, 0.6, 4.5, 1.9, "Training objective", ["RGB, CIEDE2000, XYZ", "Rotation, smoothness"]),
 }
 
 
@@ -79,16 +81,17 @@ LABELS = [
 
 
 def draw():
-    fig, ax = plt.subplots(figsize=(13, 6.1))
+    fig, ax = plt.subplots(figsize=(6.32, 6.32 * 9.6 / 19.6))
     ax.set_xlim(0, 19.6)
-    ax.set_ylim(0, 9.2)
+    ax.set_ylim(0.2, 9.8)
     ax.set_aspect("equal")
+    ax.set_position((0, 0, 1, 1))
     ax.axis("off")
 
     texts = []
     for name, (x, y, w, h, title, lines) in BLOCKS.items():
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.18",
-                                    facecolor=BOX_FACE, edgecolor=BOX_EDGE, linewidth=1.3, zorder=2))
+                                    facecolor=BOX_FACE, edgecolor=BOX_EDGE, linewidth=1.0, zorder=2))
         block = TITLE_STEP + LINE_STEP * len(lines)
         top = y + h / 2 + block / 2           # text block centred vertically
         cx = x + w / 2                        # and horizontally
@@ -136,12 +139,12 @@ def draw():
     for candidate in [pdf] + [OUT / f"upload{n or ''}" / pdf.name for n in range(10)]:
         try:
             candidate.parent.mkdir(exist_ok=True)
-            fig.savefig(candidate, bbox_inches="tight", pad_inches=0.05)
+            fig.savefig(candidate)
             pdf = candidate
             break
         except PermissionError:
             print(f"{candidate} is locked; trying another location")
-    fig.savefig(pdf.with_name("pic_gamut_architecture_preview.png"), dpi=150, bbox_inches="tight", pad_inches=0.05)
+    fig.savefig(pdf.with_name("pic_gamut_architecture_preview.png"), dpi=300)
     plt.close(fig)
     print(pdf)
 

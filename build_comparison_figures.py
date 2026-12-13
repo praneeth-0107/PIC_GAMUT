@@ -1,6 +1,6 @@
 """Figure 2 (qualitative comparison) and the single-image FLIP figure of the paper.
 
-Both figures are drawn at their printed size (7.0 in wide) so that 8 pt labels stay 8 pt in the
+Both figures are drawn at their printed size (6.32 in wide) so that 8 pt labels stay 8 pt in the
 paper, on a white background with bold panel letters (Scientific Reports figure style).
 
   research_paper/figures/qualitative_comparison.pdf
@@ -30,7 +30,7 @@ from generate_flip_pdfs import adobe_to_srgb_display, flip_map, shrink  # noqa: 
 
 ROOT = Path(__file__).resolve().parent
 CMP = ROOT / "outputs" / "comparison"
-BASE = ROOT / "outputs" / "comparison" / "baselines"
+BASE = ROOT.parent / "traditional_mapping" / "results" / "image_model" / "comparison"
 OUT = ROOT / "research_paper" / "figures"
 QUALITATIVE = ("Canon1DsMkIII_0095", "Canon1DsMkIII_0029", "Canon1DsMkIII_0014")
 FLIP_IMAGE = "Canon1DsMkIII_0095"
@@ -39,10 +39,10 @@ METHODS = (
     ("EOTF Strategy 1", "EOTF Strategy 1 (Adobe RGB primaries)", BASE / "paper_strategy1_adobe"),
     ("EOTF Strategy 2", "EOTF Strategy 2 (Adobe RGB primaries)", BASE / "paper_strategy2_adobe"),
     ("Direct U-Net", "Direct U-Net (parameter-matched)", CMP / "direct_unet"),
-    ("PIC-Gamut", "PIC-Gamut", CMP / "pic_v2"),
+    ("PIC-Gamut", "PIC-Gamut v2", CMP / "pic_v2"),
 )
-WIDTH_IN = 7.0
-plt.rcParams.update({"font.family": "DejaVu Sans", "pdf.fonttype": 42, "font.size": 8})
+WIDTH_IN = 6.32  # text width of the manuscript, so sizes below are printed sizes
+plt.rcParams.update({"font.family": "Arial", "pdf.fonttype": 42, "font.size": 8})
 
 
 def read_adobe(path):
@@ -65,12 +65,16 @@ def panel(fig, rect, img, letter=None, title=None, cmap=None):
         ax.imshow(np.clip(img, 0, 1), interpolation="none")
     ax.set_xticks([]); ax.set_yticks([])
     for s in ax.spines.values():
-        s.set_linewidth(0.4)
-    if title:
-        ax.set_title(title, fontsize=7.5, pad=2)
+        s.set_visible(False)
+    # bold panel letter followed by the label, both left-aligned above the panel
+    off = 0
     if letter:
-        ax.text(0.0, 1.0, letter, transform=ax.transAxes, ha="left", va="bottom", fontsize=9,
-                fontweight="bold")
+        ax.annotate(letter, (0, 1), xycoords="axes fraction", xytext=(0, 3), textcoords="offset points",
+                    ha="left", va="baseline", fontsize=9, fontweight="bold", annotation_clip=False)
+        off = 5 if letter == "f" else 8  # "f" is a narrow letter
+    if title:
+        ax.annotate(title, (0, 1), xycoords="axes fraction", xytext=(off, 3), textcoords="offset points",
+                    ha="left", va="baseline", fontsize=8, annotation_clip=False)
     return ax
 
 
@@ -93,7 +97,7 @@ def qualitative():
             panel(fig, (x / WIDTH_IN, y / H, pw / WIDTH_IN, ph / H), shrink(img, px),
                   letter="abcdef"[c] if r == 0 else None, title=cols[c] if r == 0 else None)
         fig.text((left - 0.08) / WIDTH_IN, (y + ph / 2) / H, stem[-4:], rotation=90,
-                 ha="center", va="center", fontsize=7.5)
+                 ha="center", va="center", fontsize=8)
         print("qualitative row", stem, flush=True)
     fig.savefig(OUT / "qualitative_comparison.pdf")
     plt.close(fig)
@@ -125,8 +129,9 @@ def flip_figure():
     x = left + 2 * (pw + gap) + 0.25 * pw
     cax = fig.add_axes((x / WIDTH_IN, (bottom + 0.45 * ph) / H, 0.5 * pw / WIDTH_IN, 0.06 / H))
     cb = fig.colorbar(plt.cm.ScalarMappable(norm=plt.Normalize(0, 1), cmap="magma"), cax=cax, orientation="horizontal")
-    cb.ax.tick_params(labelsize=7, length=2)
-    cb.set_label("LDR-FLIP error", fontsize=7.5, labelpad=2)
+    cb.ax.tick_params(labelsize=8, length=3, width=1)
+    cb.outline.set_linewidth(1)
+    cb.set_label("LDR-FLIP error", fontsize=8, labelpad=2)
     fig.savefig(OUT / "flip_maps.pdf")
     plt.close(fig)
 
