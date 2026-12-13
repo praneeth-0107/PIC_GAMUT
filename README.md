@@ -1,6 +1,6 @@
 # PIC-Gamut
 
-Code for the paper **"PIC-Gamut: A Physics-Informed, Boundary-Aware Learned Gamut Mapping"** (submitted to *Scientific Reports*).
+Code for the paper **"PIC-Gamut: Physics-Informed Local Colour Rendering Reconstruction with Explicit Gamut Constraints"** (submitted to *Scientific Reports*).
 
 PIC-Gamut converts sRGB images to Adobe RGB (1998). A compact U-Net predicts five bounded per-pixel fields (an EOTF exponent *e*, a chroma curvature *κ*, and an OKLab lightness offset *ℓ*, log-chroma gain *g* and hue rotation *φ*). An explicit, differentiable colour pipeline (sRGB → XYZ → OKLab → per-pixel Adobe RGB gamut boundary by bisection → soft chroma compression → Adobe RGB) uses these fields, so every output colour lies inside the target gamut.
 

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the paper below."
-title: "PIC-Gamut: A Physics-Informed, Boundary-Aware Learned Gamut Mapping (code)"
+title: "PIC-Gamut: Physics-Informed Local Colour Rendering Reconstruction with Explicit Gamut Constraints (code)"
 type: software
 license: MIT
 authors:
@@ -19,7 +19,7 @@ authors:
 repository-code: "https://github.com/praneeth-0107/PIC_GAMUT"
 preferred-citation:
   type: article
-  title: "PIC-Gamut: A Physics-Informed, Boundary-Aware Learned Gamut Mapping"
+  title: "PIC-Gamut: Physics-Informed Local Colour Rendering Reconstruction with Explicit Gamut Constraints"
   journal: "Scientific Reports"
   authors:
     - family-names: Venu
